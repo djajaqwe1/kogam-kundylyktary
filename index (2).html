@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Қоғам құндылықтары — презентация</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa8b2;
+      --accent:#17b6b1;
+      --glass: rgba(255,255,255,0.03);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071226 0%, #0f1724 100%);color:#e6eef6}
+    .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px}
+
+    .presenter{width:100%;max-width:1100px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(2,6,23,0.6);display:grid;grid-template-columns: 1fr 320px;gap:20px}
+
+    .frame{position:relative;border-radius:12px;overflow:hidden;background:var(--card);padding:28px;display:flex;align-items:center;justify-content:center}
+    .slide{width:100%;height:540px;display:grid;grid-template-rows:auto 1fr auto;gap:12px;align-items:start;}
+
+    .slide .title{font-size:28px;font-weight:700;letter-spacing:0.2px}
+    .slide .subtitle{color:var(--muted);font-size:14px}
+    .slide .content{font-size:18px;line-height:1.5;color:#d7e6ee;padding-top:6px}
+
+    .controls{display:flex;align-items:center;justify-content:space-between;padding-top:12px}
+    .btn{background:var(--glass);border:1px solid rgba(255,255,255,0.04);padding:10px 16px;border-radius:12px;color:var(--accent);cursor:pointer;font-weight:600;backdrop-filter: blur(4px);transition:transform .12s ease}
+    .btn:active{transform:scale(.98)}
+    .page{color:var(--muted);font-size:13px}
+
+    .side{padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));}
+    .toc{display:flex;flex-direction:column;gap:10px}
+    .toc button{background:transparent;border:0;padding:10px;border-radius:10px;text-align:left;color:#cfe7ee;cursor:pointer}
+    .toc button:hover{background:rgba(255,255,255,0.02)}
+    .toc .active{background:linear-gradient(90deg, rgba(23,182,177,0.14), rgba(23,182,177,0.06));box-shadow:inset 0 0 0 1px rgba(23,182,177,0.06)}
+    .notes{margin-top:18px;color:var(--muted);font-size:13px}
+
+    @media (max-width:980px){
+      .presenter{grid-template-columns:1fr;}
+      .frame{padding:18px}
+      .slide{height:480px}
+    }
+
+    .slide-anim{position:absolute;inset:0;padding:28px;display:grid;grid-template-rows:auto 1fr auto;gap:12px;transform-origin:center;transition:transform .45s cubic-bezier(.2,.9,.2,1),opacity .35s ease}
+    .hidden{opacity:0;pointer-events:none}
+    .enter {transform:translateX(30px) scale(.98);opacity:0}
+    .active-slide{transform:translateX(0) scale(1);opacity:1}
+    .leave{transform:translateX(-30px) scale(.98);opacity:0}
+
+    .kbd{background:rgba(255,255,255,0.03);padding:4px 8px;border-radius:8px;font-weight:700;color:var(--muted);font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="presenter" role="application" aria-label="Қоғам құндылықтары туралы презентация">
+
+      <section class="frame">
+        <div id="slidesRoot" style="position:relative;width:100%;height:100%"></div>
+      </section>
+
+      <aside class="side">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <div>
+            <div style="font-weight:800">Қоғам құндылықтары</div>
+            <div style="font-size:12px;color:var(--muted)">Презентация — 10 слайд</div>
+          </div>
+          <div class="kbd">← →</div>
+        </div>
+
+        <div class="toc" id="tocRoot"></div>
+
+        <div class="notes">
+          <strong>Қолдану:</strong>
+          <ul style="padding-left:18px;margin-top:8px;color:var(--muted)">
+            <li>Навигация — батырмалар немесе пернетақтадағы стрелкалар.</li>
+            <li>Барлық суреттер папкада: <code>/images</code>.</li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <script>
+    const slidesData = [
+      {
+        title: 'Титулдық слайд',
+        subtitle: 'Жоба авторлары',
+        content: '<p><b>Автор:</b> Айкимбай Джалил</p><p><b>Оқытушы:</b> Далелова Г.С</p><p><b>Топ:</b> БҚ2503</p>'
+      },
+      {
+        title: 'Кіріспе',
+        subtitle: 'Қоғам құндылықтары дегеніміз не?',
+        content: `
+          Қоғам құндылықтары — адамдарды біріктіретін, олардың мінез-құлқы мен қарым-қатынасын реттейтін негізгі ұстанымдар.
+          Олар <span style="color:#17b6b1">әділеттілік, адалдық, ынтымақ</span> сияқты ұғымдарды қамтиды.
+          <div style="margin-top:16px;text-align:center">
+            <img src="images/1слайд.jpg" alt="Кіріспе суреті" style="max-width:100%;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.4)">
+          </div>
+        `
+      },
+      {
+        title: 'Отбасы құндылықтары',
+        subtitle: 'Қоғамның негізі',
+        content: `
+          Отбасы — қоғамның кіші үлгісі. Мұнда <b>сүйіспеншілік</b>, <b>құрмет</b>, <b>жауапкершілік</b> сияқты құндылықтар қалыптасады.
+          Әрбір адамның адамгершілігі алдымен отбасынан басталады.
+          <div style="margin-top:16px;text-align:center">
+            <img src="images/2слайд.jpg" alt="Отбасы суреті" style="max-width:100%;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.4)">
+          </div>
+        `
+      },
+      {
+        title: 'Білім мен ғылым',
+        subtitle: 'Дамудың кепілі',
+        content: `
+          Қоғам дамуы үшін <span style="color:#17b6b1">білім мен ғылым</span> басты құндылық болуы шарт.
+          Оқыған, білімді ұрпақ ғана әділетті, өркениетті қоғам құра алады.
+          <div style="margin-top:16px;text-align:center">
+            <img src="images/3слайд.jpg" alt="Білім мен ғылым суреті" style="max-width:100%;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.4)">
+          </div>
+        `
+      },
+      {
+        title: 'Еңбек',
+        subtitle: 'Қоғамдық дамудың негізі',
+        content: `
+          <b>Еңбек ету</b> — әр адамның парызы. Еңбекқорлық арқылы адам өз отбасына ғана емес, тұтас қоғамға үлес қосады.
+          Халықта «Еңбек түбі – береке» деген сөз бар.
+          <div style="margin-top:16px;text-align:center">
+            <img src="images/4слайд.jpg" alt="Еңбек суреті" style="max-width:100%;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.4)">
+          </div>
+        `
+      },
+      {
+        title: 'Әділет пен заң',
+        subtitle: 'Қоғамдық тәртіптің кепілі',
+        content: `
+          Қоғам әділетке сүйенгенде ғана дамиды. Заңға бағыну, әділетті шешім қабылдау — <span style="color:#17b6b1">қоғам құндылықтарының</span> ажырамас бөлігі.
+          <div style="margin-top:16px;text-align:center">
+            <img src="images/5слайд.png" alt="Әділет пен заң суреті" style="max-width:100%;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.4)">
+          </div>
+        `
+      },
+      {
+        title: 'Ынтымақ пен бірлік',
+        subtitle: 'Татулық – табыстың кілті',
+        content: `
+          Әр халықтың күші — бірлігінде. Ынтымақ бар жерде бейбіт өмір орнайды. Бұл — <b>қазақ қоғамының басты құндылығы</b> болып келген.
+          <div style="margin-top:16px;text-align:center">
+            <img src="images/6слайд.jpg" alt="Ынтымақ пен бірлік суреті" style="max-width:100%;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.4)">
+          </div>
+        `
+      },
+      {
+        title: 'Мәдениет пен дәстүр',
+        subtitle: 'Ұрпақтар сабақтастығы',
+        content: `
+          Ұлттық мәдениет пен дәстүрді сақтау — қоғамның рухани тірегі.
+          <span style="color:#17b6b1">Тіл, өнер, салт-дәстүр</span> — құндылықтарды ұрпақтан ұрпаққа жеткізеді.
+          <div style="margin-top:16px;text-align:center">
+            <img src="images/7слайд.jpg" alt="Мәдениет пен дәстүр суреті" style="max-width:100%;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.4)">
+          </div>
+        `
+      },
+      {
+        title: 'Азаматтық жауапкершілік',
+        subtitle: 'Әр азаматтың рөлі',
+        content: `
+          Әр адам қоғам алдындағы жауапкершілігін сезінуі қажет.
+          Бұл <b>табиғатты қорғау</b>, <b>заңды сақтау</b>, <b>қоғамдық істерге атсалысу</b> арқылы көрінеді.
+          <div style="margin-top:16px;text-align:center">
+            <img src="images/8слайд.jpg" alt="Азаматтық жауапкершілік суреті" style="max-width:100%;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.4)">
+          </div>
+        `
+      },
+      {
+        title: 'Қорытынды',
+        subtitle: 'Құндылықтар – қоғам айнасы',
+        content: `
+          Қоғам құндылықтары — біздің болашағымыздың кепілі.
+          Оларды сақтау, дамыту және ұрпаққа жеткізу — әрқайсымыздың борышымыз.
+          <div style="margin-top:16px;text-align:center">
+            <img src="images/9слайд.jpg" alt="Қорытынды суреті" style="max-width:100%;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.4)">
+          </div>
+        `
+      }
+    ];
+
+    const slidesRoot = document.getElementById('slidesRoot');
+    const tocRoot = document.getElementById('tocRoot');
+
+    let current = 0;
+
+    function createSlideNode(data, idx){
+      const wrapper = document.createElement('article');
+      wrapper.className = 'slide-anim';
+      wrapper.setAttribute('data-index', idx);
+      wrapper.innerHTML = `
+        <div class="slide">
+          <div>
+            <div class="title">${data.title}</div>
+            <div class="subtitle">${data.subtitle}</div>
+          </div>
+          <div class="content">${data.content}</div>
+          <div class="controls">
+            <button class="btn" data-action="prev">⟵ Артқа</button>
+            <div style="display:flex;gap:12px;align-items:center">
+              <div class="page">Слайд ${idx+1} / ${slidesData.length}</div>
+              <button class="btn" data-action="next">Алға ⟶</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      wrapper.querySelector('[data-action="prev"]').addEventListener('click', ()=>goTo(idx-1));
+      wrapper.querySelector('[data-action="next"]').addEventListener('click', ()=>goTo(idx+1));
+      return wrapper;
+    }
+
+    slidesData.forEach((s,i)=>{
+      const node = createSlideNode(s,i);
+      node.classList.add('hidden');
+      slidesRoot.appendChild(node);
+
+      const tbtn = document.createElement('button');
+      tbtn.innerText = `${i+1}. ${s.title}`;
+      tbtn.setAttribute('data-idx', i);
+      tbtn.addEventListener('click', ()=>goTo(i));
+      tocRoot.appendChild(tbtn);
+    });
+
+    function updateTOC(){
+      Array.from(tocRoot.children).forEach((b,idx)=>{ b.classList.toggle('active', idx===current); })
+    }
+
+    function goTo(n){
+      if(n<0) n = slidesData.length-1;
+      if(n>=slidesData.length) n = 0;
+
+      const prev = slidesRoot.querySelector('.active-slide');
+      const next = slidesRoot.querySelector(`[data-index='${n}']`);
+      if(!next) return;
+
+      if(prev){
+        prev.classList.remove('active-slide');
+        prev.classList.add('leave');
+        setTimeout(()=>{ prev.classList.add('hidden'); prev.classList.remove('leave'); }, 350);
+      }
+
+      next.classList.remove('hidden');
+      next.classList.remove('enter');
+      void next.offsetWidth;
+      next.classList.add('active-slide');
+
+      current = n;
+      updateTOC();
+    }
+
+    window.addEventListener('keydown',(e)=>{
+      if(e.key === 'ArrowRight' || e.key === 'PageDown') goTo(current+1);
+      if(e.key === 'ArrowLeft' || e.key === 'PageUp') goTo(current-1);
+    })
+
+    (function init(){ goTo(0); })();
+  </script>
+</body>
+</html>
